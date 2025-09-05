@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eval-use",
+    "pattern": "eval\\(",
+    "severity": "High",
+    "suggestion": "Avoid using eval(). It can execute arbitrary code and is a major security risk. Use safer alternatives like JSON.parse() for parsing JSON, or refactor your code to avoid dynamic execution."
+  },
+  {
+    "id": "hardcoded-password",
+    "pattern": "(password|secret|api_key)['\"\\s]*[:=]['\"\\s]*\\w+",
+    "severity": "Critical",
+    "suggestion": "Never hardcode credentials like passwords, secrets, or API keys in your source code. Use environment variables or a secret management system to handle sensitive data."
+  },
+  {
+    "id": "weak-crypto-md5",
+    "pattern": "md5",
+    "severity": "Medium",
+    "suggestion": "MD5 is a cryptographically broken hash function and should not be used for security purposes. Use stronger hashing algorithms like SHA-256 or bcrypt."
+  },
+  {
+    "id": "weak-crypto-sha1",
+    "pattern": "sha1",
+    "severity": "Medium",
+    "suggestion": "SHA-1 is no longer considered secure against well-funded attackers. Migrate to stronger hashing algorithms like SHA-256 or bcrypt."
+  },
+  {
+    "id": "http-url",
+    "pattern": "http://",
+    "severity": "Low",
+    "suggestion": "Use HTTPS instead of HTTP for all external communications to ensure data is encrypted in transit. This prevents eavesdropping and man-in-the-middle attacks."
+  }
+]
